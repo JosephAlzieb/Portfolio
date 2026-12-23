@@ -66,6 +66,7 @@ describe("privacy policy content", () => {
     expect(html).toContain("Formspree, Inc.");
     expect(html).toContain("Standardvertragsklauseln");
     expect(html).toContain("Vercel handelt je nach Datenkategorie als Auftragsverarbeiter");
+    expect(html).toContain("Wenn die im Formspree-Konto konfigurierte Empfängeradresse bei Gmail gehostet ist");
     expect(html).toContain("Example Street 1");
     expect(html).toContain("localStorage");
   });
@@ -77,6 +78,7 @@ describe("privacy policy content", () => {
     expect(html).toContain("Formspree, Inc.");
     expect(html).toContain("Standard Contractual Clauses");
     expect(html).toContain("Vercel may act as a data processor");
+    expect(html).toContain("If the recipient address configured in Formspree is hosted by Gmail");
     expect(html).toContain("Example Street 1");
     expect(html).toContain("localStorage");
   });

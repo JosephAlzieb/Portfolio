@@ -4,8 +4,6 @@ import { personalInfo } from "@/lib/data";
 const externalLinkProps = { target: "_blank", rel: "noreferrer noopener" } as const;
 
 export default function PrivacyEn({ imprint }: { imprint: ImprintData }) {
-  const usesGmail = imprint.email.toLowerCase().endsWith("@gmail.com");
-
   return (
     <>
       <section className="space-y-3">
@@ -86,21 +84,18 @@ export default function PrivacyEn({ imprint }: { imprint: ImprintData }) {
           </a>
           .
         </p>
-        {usesGmail && (
-          <p>
-            The contact address listed here is hosted by Gmail. If Formspree forwards a submission
-            to this Gmail mailbox, or you contact me there directly, Google also processes the email
-            for delivery and storage. See the{" "}
-            <a href="https://policies.google.com/privacy?hl=en" {...externalLinkProps}>
-              Google Privacy Policy
-            </a>
-            {" "}and its{" "}
-            <a href="https://policies.google.com/privacy/frameworks?hl=en" {...externalLinkProps}>
-              information on international data transfers
-            </a>
-            .
-          </p>
-        )}
+        <p>
+          If the recipient address configured in Formspree is hosted by Gmail, Google also processes
+          the forwarded message for email delivery and storage. See the{" "}
+          <a href="https://policies.google.com/privacy?hl=en" {...externalLinkProps}>
+            Google Privacy Policy
+          </a>
+          {" "}and its{" "}
+          <a href="https://policies.google.com/privacy/frameworks?hl=en" {...externalLinkProps}>
+            information on international data transfers
+          </a>
+          .
+        </p>
       </section>
 
       <section className="space-y-3">

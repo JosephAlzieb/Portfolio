@@ -4,8 +4,6 @@ import { personalInfo } from "@/lib/data";
 const externalLinkProps = { target: "_blank", rel: "noreferrer noopener" } as const;
 
 export default function PrivacyDe({ imprint }: { imprint: ImprintData }) {
-  const usesGmail = imprint.email.toLowerCase().endsWith("@gmail.com");
-
   return (
     <>
       <section className="space-y-3">
@@ -88,22 +86,20 @@ export default function PrivacyDe({ imprint }: { imprint: ImprintData }) {
           </a>
           .
         </p>
-        {usesGmail && (
-          <p>
-            Die hier angegebene Kontaktadresse wird bei Gmail gehostet. Wenn Formspree die Nachricht
-            an dieses Postfach weiterleitet oder Sie direkt dorthin schreiben, verarbeitet auch
-            Google die E-Mail zur Zustellung und Speicherung. Informationen zu den Schutzmechanismen
-            bei internationalen Übermittlungen finden Sie in der{" "}
-            <a href="https://policies.google.com/privacy?hl=de" {...externalLinkProps}>
-              Datenschutzerklärung von Google
-            </a>
-            {" "}und den{" "}
-            <a href="https://policies.google.com/privacy/frameworks?hl=de" {...externalLinkProps}>
-              Informationen zu internationalen Datentransfers
-            </a>
-            .
-          </p>
-        )}
+        <p>
+          Wenn die im Formspree-Konto konfigurierte Empfängeradresse bei Gmail gehostet ist,
+          verarbeitet Google ebenfalls die weitergeleitete Nachricht zur E-Mail-Zustellung und
+          Speicherung. Informationen zu den Schutzmechanismen bei internationalen Übermittlungen
+          finden Sie in der{" "}
+          <a href="https://policies.google.com/privacy?hl=de" {...externalLinkProps}>
+            Datenschutzerklärung von Google
+          </a>
+          {" "}und den{" "}
+          <a href="https://policies.google.com/privacy/frameworks?hl=de" {...externalLinkProps}>
+            Informationen zu internationalen Datentransfers
+          </a>
+          .
+        </p>
       </section>
 
       <section className="space-y-3">
