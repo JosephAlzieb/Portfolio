@@ -10,7 +10,7 @@ A modern, responsive portfolio website built with **Next.js 16**, **Tailwind CSS
 
 ### Prerequisites
 
-- **Node.js** >= 20.9
+- **Node.js** 24.x
 - **npm** >= 9
 
 ### Installation
@@ -121,7 +121,7 @@ The identifier is public by design. Never put private API keys or other secrets 
 This portfolio advertises paid freelance services, so **use a Vercel Pro or Enterprise plan**. Vercel restricts its free Hobby plan to personal, non-commercial use; see its [Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage). Vercel's published [Data Processing Addendum](https://vercel.com/legal/dpa) also specifies Pro and Enterprise plans.
 
 1. Import the Git repository into a Vercel project.
-2. Select Pro or Enterprise and configure the project to use Node.js `>=20.9.0`.
+2. Select Pro or Enterprise and set **Settings → Build and Deployment → Node.js Version** to 24.x (the `engines.node` field in `package.json` pins it as well).
 3. In **Settings → Environment Variables**, set the three required address variables and `NEXT_PUBLIC_FORMSPREE_FORM_ID` for **Production** and **Preview**. Set `IMPRINT_EMAIL` and `IMPRINT_PHONE` if needed.
 4. Deploy. Changes to environment variables require a new build/deployment because the legal pages are statically rendered and the public Formspree identifier is inlined during the build.
 5. Before going live, replace every example value with accurate details and review the legal copy and Formspree's SCC/processing terms.
