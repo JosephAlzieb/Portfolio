@@ -135,6 +135,12 @@
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
+    "legal_navigation": "Rechtliche Informationen",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
     "built_with": ""
+  },
+  "legal": {
+    "backHome": "Zurück zur Startseite"
   }
 }

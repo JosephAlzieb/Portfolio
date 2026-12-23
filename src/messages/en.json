@@ -135,6 +135,12 @@
   },
   "footer": {
     "rights": "All rights reserved.",
+    "legal_navigation": "Legal information",
+    "imprint": "Legal Notice",
+    "privacy": "Privacy Policy",
     "built_with": ""
+  },
+  "legal": {
+    "backHome": "Back to home"
   }
 }

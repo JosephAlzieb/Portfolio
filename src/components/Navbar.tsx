@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { navItems } from "@/lib/data";
+import { Link, usePathname } from "@/i18n/routing";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
@@ -15,6 +16,8 @@ import { HiMenuAlt3, HiX } from "react-icons/hi";
  */
 export default function Navbar() {
   const t = useTranslations();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -28,6 +31,8 @@ export default function Navbar() {
 
   // Scroll spy – track which section is in view
   useEffect(() => {
+    if (!isHome) return;
+
     const sectionIds = navItems.map((item) => item.href.replace("#", ""));
 
     const handleScrollSpy = () => {
@@ -48,7 +53,7 @@ export default function Navbar() {
     handleScrollSpy();
     window.addEventListener("scroll", handleScrollSpy, { passive: true });
     return () => window.removeEventListener("scroll", handleScrollSpy);
-  }, []);
+  }, [isHome]);
 
   const handleNavClick = useCallback(() => {
     setMobileMenuOpen(false);
@@ -67,7 +72,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? "h-14" : "h-16"}`}>
           {/* Logo */}
-          <a href="#" className="relative flex items-center group">
+          <Link href="/" className="relative flex items-center group">
             <AnimatePresence mode="wait">
               {isScrolled ? (
                 <motion.div
@@ -108,7 +113,7 @@ export default function Navbar() {
                 </motion.span>
               )}
             </AnimatePresence>
-          </a>
+          </Link>
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1">
@@ -117,13 +122,13 @@ export default function Navbar() {
               const isActive = activeSection === sectionId;
 
               return (
-                <a
+                <Link
                   key={item.href}
-                  href={item.href}
+                  href={isHome ? item.href : `/${item.href}`}
                   className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors duration-200
-                    ${isActive ? "text-primary" : "text-muted hover:text-foreground"}`}
+                    ${isHome && isActive ? "text-primary" : "text-muted hover:text-foreground"}`}
                 >
-                  {isActive && (
+                  {isHome && isActive && (
                     <motion.div
                       layoutId="nav-pill"
                       className="absolute inset-0 rounded-full bg-primary/10 border border-primary/30"
@@ -131,7 +136,7 @@ export default function Navbar() {
                     />
                   )}
                   <span className="relative z-10">{t(item.labelKey)}</span>
-                </a>
+                </Link>
               );
             })}
             <div className="flex items-center gap-2 ml-4 pl-4 border-l border-card-border">
@@ -187,22 +192,25 @@ export default function Navbar() {
                 const isActive = activeSection === sectionId;
 
                 return (
-                  <motion.a
+                  <motion.div
                     key={item.href}
-                    href={item.href}
-                    onClick={handleNavClick}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.05, duration: 0.25 }}
-                    className={`block py-3 px-4 rounded-lg text-base font-medium transition-all duration-200
+                  >
+                    <Link
+                      href={isHome ? item.href : `/${item.href}`}
+                      onClick={handleNavClick}
+                      className={`block py-3 px-4 rounded-lg text-base font-medium transition-all duration-200
                       ${
-                        isActive
+                        isHome && isActive
                           ? "text-primary bg-primary/10 border-l-2 border-primary"
                           : "text-muted hover:text-foreground hover:bg-card"
                       }`}
-                  >
-                    {t(item.labelKey)}
-                  </motion.a>
+                    >
+                      {t(item.labelKey)}
+                    </Link>
+                  </motion.div>
                 );
               })}
             </div>

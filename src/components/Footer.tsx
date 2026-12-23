@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { personalInfo } from "@/lib/data";
+import { Link } from "@/i18n/routing";
 import SocialLinks from "./SocialLinks";
 
 /**
@@ -23,6 +24,16 @@ export default async function Footer() {
           <p className="text-sm text-muted">
             &copy; {new Date().getFullYear()} {personalInfo.name}. {t("rights")}
           </p>
+
+          <nav aria-label={t("legal_navigation")} className="flex items-center gap-3 text-xs text-muted/70">
+            <Link href="/impressum" className="hover:text-primary transition-colors">
+              {t("imprint")}
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/datenschutz" className="hover:text-primary transition-colors">
+              {t("privacy")}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
