@@ -1,62 +1,66 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { personalInfo, spokenLanguages } from "@/lib/data";
+import { personalInfo } from "@/lib/data";
 import AnimatedSection from "./AnimatedSection";
-import { FiMapPin, FiBriefcase, FiBook, FiGlobe, FiZap, FiChevronDown, FiChevronUp } from "react-icons/fi";
+import { FiMapPin, FiTarget, FiBook, FiGlobe, FiZap, FiArrowRight } from "react-icons/fi";
+
+type Tone = "primary" | "secondary" | "accent";
+
+const toneClasses: Record<Tone, { icon: string; hover: string }> = {
+  primary: { icon: "bg-primary/10 text-primary", hover: "hover:border-primary/40" },
+  secondary: { icon: "bg-secondary/10 text-secondary", hover: "hover:border-secondary/40" },
+  accent: { icon: "bg-accent/10 text-accent", hover: "hover:border-accent/40" },
+};
+
+function InfoCard({
+  id,
+  icon,
+  label,
+  value,
+  detail,
+  tone,
+}: {
+  id: string;
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  detail?: string;
+  tone: Tone;
+}) {
+  const classes = toneClasses[tone];
+
+  return (
+    <div
+      data-info-card={id}
+      className={`group flex h-full items-start gap-4 rounded-2xl border border-card-border/60 bg-card/60 p-4 sm:p-5 backdrop-blur-sm transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/5 ${classes.hover}`}
+    >
+      <div
+        className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 motion-safe:group-hover:scale-110 ${classes.icon}`}
+      >
+        {icon}
+      </div>
+      <div className="min-w-0">
+        <p className="mb-1 text-[11px] font-medium uppercase tracking-wider text-muted/80">{label}</p>
+        <p className="text-sm sm:text-[15px] font-semibold leading-snug text-foreground break-words">{value}</p>
+        {detail && <p className="mt-1 text-xs leading-snug text-muted">{detail}</p>}
+      </div>
+    </div>
+  );
+}
 
 /**
- * About Me section — Editorial magazine layout.
- * Features a large decorative quote mark, vertical accent bar on the text column,
- * and bento-grid info cards with glassmorphism and unique icon treatments.
+ * About section: background story on the left, profile facts as cards on the right.
+ * Stacks below `lg` so the cards keep enough width on tablets and phones.
  */
 export default function About() {
   const t = useTranslations("about");
-  const [expanded, setExpanded] = useState(false);
 
-  const infoCards = [
-    {
-      icon: <FiMapPin className="size-5" />,
-      label: t("location"),
-      value: personalInfo.location,
-      accent: "from-primary to-blue-400",
-      iconBg: "bg-primary/10 text-primary",
-      wide: false,
-    },
-    {
-      icon: <FiBriefcase className="size-5" />,
-      label: t("company"),
-      value: personalInfo.company,
-      accent: "from-secondary to-purple-400",
-      iconBg: "bg-secondary/10 text-secondary",
-      wide: false,
-    },
-    {
-      icon: <FiBook className="size-5" />,
-      label: t("education"),
-      value: `${personalInfo.university} (${personalInfo.studyPeriod})`,
-      accent: "from-accent to-cyan-400",
-      iconBg: "bg-accent/10 text-accent",
-      wide: false,
-    },
-    {
-      icon: <FiGlobe className="size-5" />,
-      label: t("languages"),
-      value: spokenLanguages.map((l) => l.name).join(", "),
-      accent: "from-primary to-secondary",
-      iconBg: "bg-primary/10 text-primary",
-      wide: false,
-    },
-    {
-      icon: <FiZap className="size-5" />,
-      label: t("freelance"),
-      value: personalInfo.freelanceBusiness,
-      accent: "from-accent to-primary",
-      iconBg: "bg-accent/10 text-accent",
-      wide: true,
-    },
+  const cards = [
+    { id: "location", icon: <FiMapPin className="size-5" />, tone: "primary" as const },
+    { id: "focus", icon: <FiTarget className="size-5" />, tone: "secondary" as const, detail: true },
+    { id: "education", icon: <FiBook className="size-5" />, tone: "accent" as const, detail: true },
+    { id: "languages", icon: <FiGlobe className="size-5" />, tone: "primary" as const },
   ];
 
   return (
@@ -76,96 +80,72 @@ export default function About() {
 
       <div className="max-w-6xl mx-auto relative z-10">
         <AnimatedSection>
-          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-14 gradient-text">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-14 gradient-text">
             {t("heading")}
           </h2>
         </AnimatedSection>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Text content — editorial style with vertical accent bar */}
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:items-center">
           <AnimatedSection delay={0.1}>
-            <div className="relative">
-              {/* Large decorative quote mark */}
-              <div className="absolute -top-8 -left-2 sm:-left-4 text-[80px] sm:text-[120px] font-serif leading-none text-primary/[0.07] select-none pointer-events-none">
-                &ldquo;
-              </div>
-
-              {/* Vertical accent bar */}
-              <div className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-gradient-to-b from-primary via-secondary to-accent hidden md:block" />
-
-              <div className="md:pl-8 space-y-5 text-muted leading-[1.85] text-[15px] sm:text-base">
-                {/* First paragraph — slightly larger, acts as lead */}
-                <p className="text-foreground/90 text-base sm:text-lg font-medium leading-relaxed">
-                  {t("p1")}
-                </p>
-
-                {/* Desktop: always visible */}
-                <div className="hidden md:block space-y-5">
-                  <p>{t("p2")}</p>
-                  <p>{t("p3")}</p>
-                </div>
-
-                {/* Mobile: collapsible */}
-                <div className="md:hidden">
-                  <AnimatePresence initial={false}>
-                    {expanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden space-y-5"
-                      >
-                        <p>{t("p2")}</p>
-                        <p>{t("p3")}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                  <button
-                    onClick={() => setExpanded(!expanded)}
-                    className="mt-3 inline-flex items-center gap-1 text-sm text-primary font-medium hover:underline transition-colors"
-                  >
-                    {expanded ? t("readLess") : t("readMore")}
-                    {expanded ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
-                  </button>
-                </div>
+            <div className="relative lg:pl-8">
+              <div className="absolute left-0 top-2 bottom-2 hidden w-[3px] rounded-full bg-gradient-to-b from-primary via-secondary to-accent lg:block" />
+              <div className="space-y-5 text-[15px] sm:text-base leading-[1.8] text-muted">
+                <p className="text-base sm:text-lg font-medium leading-relaxed text-foreground/90">{t("p1")}</p>
+                <p>{t("p2")}</p>
               </div>
             </div>
           </AnimatedSection>
 
-          {/* Info cards — bento grid with glassmorphism */}
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            {infoCards.map((card, i) => (
-              <AnimatedSection
-                key={card.label}
-                delay={0.2 + i * 0.1}
-                className={card.wide ? "col-span-2" : undefined}
-              >
-                <motion.div
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className="relative p-4 sm:p-5 rounded-2xl bg-card/60 backdrop-blur-sm border border-card-border/50 hover:border-primary/40 transition-all duration-300 group h-full overflow-hidden"
-                >
-                  {/* Gradient accent stripe at top */}
-                  <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${card.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-
-                  {/* Subtle glow on hover */}
-                  <div className="absolute inset-0 rounded-2xl bg-primary/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                  <div className="relative z-10">
-                    <div className={`inline-flex items-center justify-center w-9 h-9 rounded-xl ${card.iconBg} mb-3 group-hover:scale-110 transition-transform duration-300`}>
-                      {card.icon}
-                    </div>
-                    <p className="text-[10px] sm:text-xs text-muted/70 uppercase tracking-wider font-medium mb-1">
-                      {card.label}
-                    </p>
-                    <p className="text-xs sm:text-sm font-semibold text-foreground leading-snug">
-                      {card.value}
-                    </p>
-                  </div>
-                </motion.div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+            {cards.map((card, i) => (
+              <AnimatedSection key={card.id} delay={0.15 + i * 0.08}>
+                <InfoCard
+                  id={card.id}
+                  icon={card.icon}
+                  tone={card.tone}
+                  label={t(`cards.${card.id}.label`)}
+                  value={t(`cards.${card.id}.value`)}
+                  detail={card.detail ? t(`cards.${card.id}.detail`) : undefined}
+                />
               </AnimatedSection>
             ))}
+
+            <AnimatedSection delay={0.15 + cards.length * 0.08} className="sm:col-span-2">
+              <div
+                data-info-card="freelance"
+                className="rounded-2xl bg-gradient-to-r from-primary via-secondary to-accent p-px shadow-lg shadow-primary/10"
+              >
+                <div className="flex flex-col gap-4 rounded-[15px] bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-white">
+                      <FiZap className="size-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="mb-1 text-[11px] font-medium uppercase tracking-wider text-muted/80">
+                        {t("cards.freelance.label")}
+                      </p>
+                      <p className="font-heading text-lg font-bold leading-tight text-foreground">
+                        {personalInfo.freelanceBusiness}
+                      </p>
+                      <p className="mt-1.5 inline-flex items-center gap-2 text-xs font-medium text-emerald-500">
+                        <span className="relative flex size-2" aria-hidden="true">
+                          <span className="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+                          <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                        </span>
+                        {t("cards.freelance.status")}
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href="#contact"
+                    className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-dark sm:w-auto"
+                  >
+                    {t("cards.freelance.cta")}
+                    <FiArrowRight className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5" />
+                  </a>
+                </div>
+              </div>
+            </AnimatedSection>
           </div>
         </div>
       </div>

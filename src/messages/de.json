@@ -17,16 +17,15 @@
   },
   "about": {
     "heading": "Über mich",
-    "p1": "Ich bin ein leidenschaftlicher Fullstack Software Engineer aus Düsseldorf. Derzeit arbeite ich bei der GEBIT Solutions GmbH, wo ich unternehmensweite Softwarelösungen für komplexe Geschäftsanforderungen entwickle. Neben meiner Festanstellung arbeite ich nebenberuflich als Freelancer unter dem Namen Software Solutions.",
-    "p2": "Ich habe meinen Abschluss an der Heinrich-Heine-Universität Düsseldorf erworben (2019–2022) und erweitere meine Expertise kontinuierlich durch professionelle Zertifizierungen in Java, Spring Boot, Vaadin, Flutter und weiteren Technologien.",
-    "p3": "Ich verwandle gerne komplexe Anforderungen in sauberen, wartbaren Code. Ob Spring-Boot-Microservice, Flutter-Mobile-App oder responsive Webanwendung — ich bringe Engagement und Sorgfalt in jedes meiner Projekte ein.",
-    "location": "Standort",
-    "company": "Unternehmen",
-    "freelance": "Freelance",
-    "education": "Ausbildung",
-    "languages": "Sprachen",
-    "readMore": "Weiterlesen",
-    "readLess": "Weniger anzeigen"
+    "p1": "Ich bin Fullstack Software Engineer aus Düsseldorf. Begonnen habe ich mit Software rund um Industrie 4.0 und Produktdaten – mit dem Klassifikationsstandard ECLASS, der Verwaltungsschale (Asset Administration Shell) und dem Digitalen Produktpass (DPP). Heute entwickle ich Lösungen für den Einzelhandel, von Java- und Spring-Boot-Services über Kassen- und Edge-Systeme bis zur Geräteanbindung.",
+    "p2": "Unter Software Solutions setze ich nebenberuflich Projekte für Kunden um: Web- und Mobile-Apps, Backend-Services und KI-Integrationen (Claude API, MCP, Agenten-Workflows). Mir ist wichtig, dass Software nicht nur funktioniert, sondern im echten Betrieb zuverlässig läuft.",
+    "cards": {
+      "location": { "label": "Standort", "value": "Düsseldorf, Deutschland" },
+      "focus": { "label": "Schwerpunkte", "value": "Industrie 4.0 · Retail", "detail": "ECLASS, AAS, DPP · Kasse & Edge" },
+      "education": { "label": "Studium", "value": "Heinrich-Heine-Universität Düsseldorf", "detail": "2019 – 2022" },
+      "languages": { "label": "Sprachen", "value": "Deutsch, Englisch, Arabisch" },
+      "freelance": { "label": "Freelance", "status": "Verfügbar für Projekte", "cta": "Projekt anfragen" }
+    }
   },
   "skills": {
     "heading": "Tech Stack & Skills",

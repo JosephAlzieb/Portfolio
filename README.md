@@ -46,12 +46,14 @@ npm start
 
 Public profile information is centralized in `src/lib/data.ts`. Update this file to change:
 
-- Name, title, location, company, freelance business name
+- Name, title, freelance business name
 - Social links (GitHub, LinkedIn, website)
 - Skills and tech stack
 - Projects list
 - Certifications
 - Navigation items
+
+The About section text and its info cards (location, focus, studies, languages) are translated, so they live in `src/messages/*.json` under `about`.
 
 Legal address details are supplied through environment variables, not this source file.
 

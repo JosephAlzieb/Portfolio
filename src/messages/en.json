@@ -17,16 +17,15 @@
   },
   "about": {
     "heading": "About Me",
-    "p1": "I'm a passionate Fullstack Software Engineer based in Düsseldorf. I currently work at GEBIT Solutions GmbH, where I design and develop software solutions for complex business needs. Alongside my full-time role, I work as a part-time freelancer under the name Software Solutions.",
-    "p2": "I hold a degree from Heinrich Heine University Düsseldorf and continuously expand my expertise through professional certifications in Java, Spring Boot, Vaadin, Flutter, and other modern technologies.",
-    "p3": "I love turning complex requirements into clean, maintainable code. Whether it's building a Spring Boot microservice, a Flutter mobile app, or a responsive web application — I bring dedication and care to every project.",
-    "location": "Location",
-    "company": "Company",
-    "freelance": "Freelance",
-    "education": "Education",
-    "languages": "Languages",
-    "readMore": "Read more",
-    "readLess": "Show less"
+    "p1": "I'm a Fullstack Software Engineer based in Düsseldorf. I started out building software for Industry 4.0 and product data – working with the ECLASS classification standard, the Asset Administration Shell (AAS) and the Digital Product Passport (DPP). Today I build solutions for retail, from Java and Spring Boot services to checkout, edge systems and device integration.",
+    "p2": "Under Software Solutions I take on freelance projects alongside my full-time role: web and mobile apps, backend services and AI integrations (Claude API, MCP, agent workflows). I care about software that doesn't just work, but runs reliably in production.",
+    "cards": {
+      "location": { "label": "Location", "value": "Düsseldorf, Germany" },
+      "focus": { "label": "Focus", "value": "Industry 4.0 · Retail", "detail": "ECLASS, AAS, DPP · Checkout & Edge" },
+      "education": { "label": "Studies", "value": "Heinrich Heine University Düsseldorf", "detail": "2019 – 2022" },
+      "languages": { "label": "Languages", "value": "German, English, Arabic" },
+      "freelance": { "label": "Freelance", "status": "Available for projects", "cta": "Start a project" }
+    }
   },
   "skills": {
     "heading": "Tech Stack & Skills",

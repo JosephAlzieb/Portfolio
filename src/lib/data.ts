@@ -10,10 +10,6 @@ export const personalInfo = {
   name: "Joseph Alzieb",
   freelanceBusiness: "Software Solutions",
   title: "Fullstack Software Engineer",
-  location: "Düsseldorf, Germany",
-  company: "GEBIT Solutions GmbH",
-  university: "Heinrich Heine University Düsseldorf",
-  studyPeriod: "2019 – 2022",
   email: "josephalzieb@gmail.com",
 } as const;
 
@@ -23,14 +19,6 @@ export const socialLinks = {
   github: "https://github.com/JosephAlzieb",
   linkedin: "https://www.linkedin.com/in/joseph-alzieb",
 } as const;
-
-// ─── Languages (spoken) ─────────────────────────────────────────────────────
-
-export const spokenLanguages = [
-  { name: "German", level: "Professional" },
-  { name: "English", level: "Working proficiency" },
-  { name: "Arabic", level: "Native" },
-] as const;
 
 // ─── Technical Skills ────────────────────────────────────────────────────────
 
