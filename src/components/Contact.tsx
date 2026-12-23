@@ -6,6 +6,9 @@ import { useTranslations } from "next-intl";
 import AnimatedSection from "./AnimatedSection";
 import SectionHeading from "./SectionHeading";
 import { FiSend, FiCheckCircle, FiAlertCircle, FiTerminal } from "react-icons/fi";
+import { Link } from "@/i18n/routing";
+import { formspreeEndpoint } from "@/lib/env";
+import { sendContactForm } from "@/lib/contact";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -105,23 +108,19 @@ export default function Contact() {
 
     setStatus("sending");
     const data = new FormData(form);
+    const endpoint = formspreeEndpoint(process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID);
 
-    try {
-      const res = await fetch("https://formspree.io/f/xeevdqzq", {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
+    if (!endpoint) {
+      console.error("NEXT_PUBLIC_FORMSPREE_FORM_ID is not set; the contact form is disabled.");
+    }
 
-      if (res.ok) {
-        setStatus("success");
-        form.reset();
-        setErrors({});
-        setTouched({});
-      } else {
-        setStatus("error");
-      }
-    } catch {
+    const sent = await sendContactForm(endpoint, data);
+    if (sent) {
+      setStatus("success");
+      form.reset();
+      setErrors({});
+      setTouched({});
+    } else {
       setStatus("error");
     }
   }
@@ -272,6 +271,15 @@ export default function Contact() {
                       )}
                       {status === "sending" ? t("sending") : t("send")}
                     </button>
+                    <p className="text-center text-xs text-muted/70 leading-relaxed">
+                      {t.rich("privacy_notice", {
+                        link: (children) => (
+                          <Link href="/datenschutz" className="text-primary underline-offset-4 hover:underline">
+                            {children}
+                          </Link>
+                        ),
+                      })}
+                    </p>
                   </motion.form>
                 )}
               </AnimatePresence>

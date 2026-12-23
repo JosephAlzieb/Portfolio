@@ -113,6 +113,7 @@
   "contact": {
     "heading": "Kontakt aufnehmen",
     "subtitle": "Sie haben ein Projekt im Sinn oder möchten einfach Hallo sagen? Schreiben Sie mir gerne.",
+    "privacy_notice": "Mit dem Absenden werden Ihre Angaben zur Bearbeitung Ihrer Anfrage über den Dienst Formspree verarbeitet. Details in der <link>Datenschutzerklärung</link>.",
     "name": "Name",
     "email": "E-Mail",
     "message": "Nachricht",

@@ -113,6 +113,7 @@
   "contact": {
     "heading": "Get in Touch",
     "subtitle": "Have a project in mind or just want to say hi? Feel free to reach out.",
+    "privacy_notice": "By submitting, your data will be processed via Formspree to handle your request. See the <link>privacy policy</link>.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
