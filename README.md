@@ -10,7 +10,7 @@ A modern, responsive portfolio website built with **Next.js 16**, **Tailwind CSS
 
 ### Prerequisites
 
-- **Node.js** >= 18
+- **Node.js** >= 20.9
 - **npm** >= 9
 
 ### Installation
