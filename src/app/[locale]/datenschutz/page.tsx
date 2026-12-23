@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LegalPageLayout from "@/components/LegalPageLayout";
-import { getImprint } from "@/lib/env.server";
+import { getImprintOrMissing } from "@/lib/env.server";
 import { routing } from "@/i18n/routing";
+import MissingImprintNotice from "@/content/legal/MissingImprintNotice";
 import PrivacyDe from "@/content/legal/privacy-de";
 import PrivacyEn from "@/content/legal/privacy-en";
 
@@ -26,7 +27,22 @@ export default async function PrivacyPage({ params }: LegalPageProps) {
 
   setRequestLocale(locale);
   const t = await getTranslations("legal.privacy");
-  const imprint = getImprint();
+  const tLegal = await getTranslations("legal");
+  const result = getImprintOrMissing();
+
+  if ("missing" in result) {
+    return (
+      <LegalPageLayout title={t("title")}>
+        <MissingImprintNotice
+          missing={result.missing}
+          title={tLegal("missingConfig.title")}
+          description={tLegal("missingConfig.description")}
+        />
+      </LegalPageLayout>
+    );
+  }
+
+  const imprint = result.imprint;
 
   return (
     <LegalPageLayout title={t("title")}>

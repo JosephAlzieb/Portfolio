@@ -145,6 +145,10 @@
   },
   "legal": {
     "backHome": "Zurück zur Startseite",
+    "missingConfig": {
+      "title": "Impressumsdaten fehlen",
+      "description": "Diese Seite kann ohne Anschrift nicht angezeigt werden. Lege die folgenden Werte in der Datei .env.local im Projekt-Root an (Vorlage: .env.example) und starte den Dev-Server neu. Ein Production-Build bricht ohne diese Werte ab."
+    },
     "imprint": {
       "title": "Impressum",
       "businessName": "Joseph Alzieb – Software Solutions",

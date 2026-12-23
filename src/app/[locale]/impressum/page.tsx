@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getImprint } from "@/lib/env.server";
+import { getImprintOrMissing } from "@/lib/env.server";
 import { routing } from "@/i18n/routing";
 import ImprintContent from "@/content/legal/ImprintContent";
+import MissingImprintNotice from "@/content/legal/MissingImprintNotice";
 import LegalPageLayout from "@/components/LegalPageLayout";
 
 type LegalPageProps = {
@@ -25,12 +26,25 @@ export default async function ImprintPage({ params }: LegalPageProps) {
 
   setRequestLocale(locale);
   const t = await getTranslations("legal.imprint");
-  const imprint = getImprint();
+  const tLegal = await getTranslations("legal");
+  const result = getImprintOrMissing();
+
+  if ("missing" in result) {
+    return (
+      <LegalPageLayout title={t("title")}>
+        <MissingImprintNotice
+          missing={result.missing}
+          title={tLegal("missingConfig.title")}
+          description={tLegal("missingConfig.description")}
+        />
+      </LegalPageLayout>
+    );
+  }
 
   return (
     <LegalPageLayout title={t("title")}>
       <ImprintContent
-        imprint={imprint}
+        imprint={result.imprint}
         labels={{
           businessName: t("businessName"),
           addressHeading: t("addressHeading"),

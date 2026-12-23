@@ -136,11 +136,15 @@ export default function About() {
           {/* Info cards — bento grid with glassmorphism */}
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {infoCards.map((card, i) => (
-              <AnimatedSection key={card.label} delay={0.2 + i * 0.1}>
+              <AnimatedSection
+                key={card.label}
+                delay={0.2 + i * 0.1}
+                className={card.wide ? "col-span-2" : undefined}
+              >
                 <motion.div
                   whileHover={{ y: -4, scale: 1.02 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className={`${card.wide ? "col-span-2" : ""} relative p-4 sm:p-5 rounded-2xl bg-card/60 backdrop-blur-sm border border-card-border/50 hover:border-primary/40 transition-all duration-300 group h-full overflow-hidden`}
+                  className="relative p-4 sm:p-5 rounded-2xl bg-card/60 backdrop-blur-sm border border-card-border/50 hover:border-primary/40 transition-all duration-300 group h-full overflow-hidden"
                 >
                   {/* Gradient accent stripe at top */}
                   <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${card.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />

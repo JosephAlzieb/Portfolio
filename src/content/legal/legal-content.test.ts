@@ -3,8 +3,27 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { ImprintData } from "@/lib/env";
 import ImprintContent from "./ImprintContent";
+import MissingImprintNotice from "./MissingImprintNotice";
 import PrivacyDe from "./privacy-de";
 import PrivacyEn from "./privacy-en";
+
+describe("missing imprint notice", () => {
+  it("names every missing variable and points to .env.local", () => {
+    const html = renderToStaticMarkup(
+      createElement(MissingImprintNotice, {
+        missing: ["IMPRINT_STREET", "IMPRINT_CITY"],
+        title: "Impressumsdaten fehlen",
+        description: "Lege die Werte in .env.local an.",
+      }),
+    );
+
+    expect(html).toContain('role="alert"');
+    expect(html).toContain("Impressumsdaten fehlen");
+    expect(html).toContain("<code>IMPRINT_STREET</code>");
+    expect(html).toContain("<code>IMPRINT_CITY</code>");
+    expect(html).toContain(".env.local");
+  });
+});
 
 const imprint: ImprintData = {
   street: "Example Street 1",
