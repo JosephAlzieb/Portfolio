@@ -8,6 +8,7 @@
 
 export const personalInfo = {
   name: "Joseph Alzieb",
+  freelanceBusiness: "Software Solutions",
   title: "Fullstack Software Engineer",
   location: "Düsseldorf, Germany",
   company: "GEBIT Solutions GmbH",

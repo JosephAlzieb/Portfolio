@@ -77,6 +77,21 @@ export default function Hero() {
         <div className="flex flex-col items-center gap-10">
           {/* Text content */}
           <div className="flex-1 text-center order-2">
+            <motion.a
+              href="#contact"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.35 }}
+              whileHover={{ y: -1 }}
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-1.5 mb-5 text-xs sm:text-sm font-medium text-emerald-300 hover:bg-emerald-400/10 transition-colors"
+            >
+              <span className="relative flex size-2" aria-hidden="true">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+              </span>
+              {t("freelance_badge")}
+            </motion.a>
+
             {/* Greeting */}
             <motion.p
               initial={{ opacity: 0, x: -20 }}

@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { personalInfo, spokenLanguages } from "@/lib/data";
 import AnimatedSection from "./AnimatedSection";
-import { FiMapPin, FiBriefcase, FiBook, FiGlobe, FiChevronDown, FiChevronUp } from "react-icons/fi";
+import { FiMapPin, FiBriefcase, FiBook, FiGlobe, FiZap, FiChevronDown, FiChevronUp } from "react-icons/fi";
 
 /**
  * About Me section — Editorial magazine layout.
@@ -23,6 +23,7 @@ export default function About() {
       value: personalInfo.location,
       accent: "from-primary to-blue-400",
       iconBg: "bg-primary/10 text-primary",
+      wide: false,
     },
     {
       icon: <FiBriefcase className="size-5" />,
@@ -30,6 +31,7 @@ export default function About() {
       value: personalInfo.company,
       accent: "from-secondary to-purple-400",
       iconBg: "bg-secondary/10 text-secondary",
+      wide: false,
     },
     {
       icon: <FiBook className="size-5" />,
@@ -37,6 +39,7 @@ export default function About() {
       value: `${personalInfo.university} (${personalInfo.studyPeriod})`,
       accent: "from-accent to-cyan-400",
       iconBg: "bg-accent/10 text-accent",
+      wide: false,
     },
     {
       icon: <FiGlobe className="size-5" />,
@@ -44,6 +47,15 @@ export default function About() {
       value: spokenLanguages.map((l) => l.name).join(", "),
       accent: "from-primary to-secondary",
       iconBg: "bg-primary/10 text-primary",
+      wide: false,
+    },
+    {
+      icon: <FiZap className="size-5" />,
+      label: t("freelance"),
+      value: personalInfo.freelanceBusiness,
+      accent: "from-accent to-primary",
+      iconBg: "bg-accent/10 text-accent",
+      wide: true,
     },
   ];
 
@@ -128,7 +140,7 @@ export default function About() {
                 <motion.div
                   whileHover={{ y: -4, scale: 1.02 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className="relative p-4 sm:p-5 rounded-2xl bg-card/60 backdrop-blur-sm border border-card-border/50 hover:border-primary/40 transition-all duration-300 group h-full overflow-hidden"
+                  className={`${card.wide ? "col-span-2" : ""} relative p-4 sm:p-5 rounded-2xl bg-card/60 backdrop-blur-sm border border-card-border/50 hover:border-primary/40 transition-all duration-300 group h-full overflow-hidden`}
                 >
                   {/* Gradient accent stripe at top */}
                   <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${card.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />

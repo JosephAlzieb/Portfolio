@@ -11,16 +11,18 @@
   "hero": {
     "greeting": "Hi, ich bin",
     "roles": "Fullstack Software Engineer",
+    "freelance_badge": "Verfügbar für Freelance-Projekte",
     "subtitle": "Ich entwickle robuste, skalierbare Softwarelösungen — von Backend-APIs über schöne Frontends und mobile Apps bis hin zu KI-gestützten Integrationen.",
     "cta_contact": "Kontakt aufnehmen"
   },
   "about": {
     "heading": "Über mich",
-    "p1": "Ich bin ein leidenschaftlicher Fullstack Software Engineer aus Düsseldorf. Derzeit arbeite ich bei der GEBIT Solutions GmbH, wo ich unternehmensweite Softwarelösungen für komplexe Geschäftsanforderungen entwickle.",
+    "p1": "Ich bin ein leidenschaftlicher Fullstack Software Engineer aus Düsseldorf. Derzeit arbeite ich bei der GEBIT Solutions GmbH, wo ich unternehmensweite Softwarelösungen für komplexe Geschäftsanforderungen entwickle. Neben meiner Festanstellung arbeite ich nebenberuflich als Freelancer unter dem Namen Software Solutions.",
     "p2": "Ich habe meinen Abschluss an der Heinrich-Heine-Universität Düsseldorf erworben (2019–2022) und erweitere meine Expertise kontinuierlich durch professionelle Zertifizierungen in Java, Spring Boot, Vaadin, Flutter und weiteren Technologien.",
     "p3": "Ich verwandle gerne komplexe Anforderungen in sauberen, wartbaren Code. Ob Spring-Boot-Microservice, Flutter-Mobile-App oder responsive Webanwendung — ich bringe Engagement und Sorgfalt in jedes meiner Projekte ein.",
     "location": "Standort",
     "company": "Unternehmen",
+    "freelance": "Freelance",
     "education": "Ausbildung",
     "languages": "Sprachen",
     "readMore": "Weiterlesen",
@@ -40,7 +42,7 @@
   },
   "services": {
     "heading": "Leistungen",
-    "subtitle": "Was ich für Sie tun kann.",
+    "subtitle": "Als Freelancer (Software Solutions) unterstütze ich Sie bei:",
     "web": {
       "title": "Webanwendungen",
       "description": "Moderne, responsive Webanwendungen mit React, Next.js, Vaadin, Thymeleaf und Symfony. Von Landingpages bis hin zu komplexen Unternehmensportalen."
@@ -135,6 +137,7 @@
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
+    "business": "Freelance Softwareentwicklung",
     "legal_navigation": "Rechtliche Informationen",
     "imprint": "Impressum",
     "privacy": "Datenschutz",

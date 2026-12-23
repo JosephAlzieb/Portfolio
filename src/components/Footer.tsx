@@ -25,6 +25,10 @@ export default async function Footer() {
             &copy; {new Date().getFullYear()} {personalInfo.name}. {t("rights")}
           </p>
 
+          <p className="text-xs text-muted/70">
+            {personalInfo.freelanceBusiness} · {t("business")}
+          </p>
+
           <nav aria-label={t("legal_navigation")} className="flex items-center gap-3 text-xs text-muted/70">
             <Link href="/impressum" className="hover:text-primary transition-colors">
               {t("imprint")}

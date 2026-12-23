@@ -11,16 +11,18 @@
   "hero": {
     "greeting": "Hi, I'm",
     "roles": "Fullstack Software Engineer",
+    "freelance_badge": "Available for freelance projects",
     "subtitle": "I build robust, scalable software solutions — from backend APIs to beautiful frontends, mobile apps, and AI-powered integrations.",
     "cta_contact": "Get in Touch"
   },
   "about": {
     "heading": "About Me",
-    "p1": "I'm a passionate Fullstack Software Engineer based in Düsseldorf. I currently work at GEBIT Solutions GmbH, where I design and develop software solutions for complex business needs.",
+    "p1": "I'm a passionate Fullstack Software Engineer based in Düsseldorf. I currently work at GEBIT Solutions GmbH, where I design and develop software solutions for complex business needs. Alongside my full-time role, I work as a part-time freelancer under the name Software Solutions.",
     "p2": "I hold a degree from Heinrich Heine University Düsseldorf and continuously expand my expertise through professional certifications in Java, Spring Boot, Vaadin, Flutter, and other modern technologies.",
     "p3": "I love turning complex requirements into clean, maintainable code. Whether it's building a Spring Boot microservice, a Flutter mobile app, or a responsive web application — I bring dedication and care to every project.",
     "location": "Location",
     "company": "Company",
+    "freelance": "Freelance",
     "education": "Education",
     "languages": "Languages",
     "readMore": "Read more",
@@ -40,7 +42,7 @@
   },
   "services": {
     "heading": "Services",
-    "subtitle": "What I can do for you.",
+    "subtitle": "As a freelancer (Software Solutions), I can help you with:",
     "web": {
       "title": "Web Applications",
       "description": "Modern, responsive web applications using React, Next.js, Vaadin, Thymeleaf, and Symfony. From landing pages to complex enterprise portals."
@@ -135,6 +137,7 @@
   },
   "footer": {
     "rights": "All rights reserved.",
+    "business": "Freelance Software Development",
     "legal_navigation": "Legal information",
     "imprint": "Legal Notice",
     "privacy": "Privacy Policy",
