@@ -7,153 +7,73 @@ export default function PrivacyDe({ imprint }: { imprint: ImprintData }) {
   return (
     <>
       <section className="space-y-3">
-        <h2>1. Verantwortliche Stelle</h2>
-        <p>Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:</p>
+        <h2>1. Verantwortlicher</h2>
         <address className="not-italic">
           {personalInfo.name}
           <br />
-          {imprint.street}
+          {imprint.street}, {imprint.postalCode} {imprint.city}, Deutschland
           <br />
-          {imprint.postalCode} {imprint.city}, Deutschland
-        </address>
-        <p>
           E-Mail: <a href={`mailto:${imprint.email}`}>{imprint.email}</a>
-        </p>
+        </address>
       </section>
 
       <section className="space-y-3">
-        <h2>2. Hosting und technische Zugriffsdaten</h2>
+        <h2>2. Hosting</h2>
         <p>
-          Diese Website wird über Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA,
-          bereitgestellt. Beim Aufruf verarbeitet Vercel technische Anfrage- und Protokolldaten,
-          insbesondere IP-Adresse, Zeitpunkt, angeforderte URL, Browser- und Geräteinformationen
-          sowie Referrer- und Fehlerdaten. Diese Verarbeitung ist zur Auslieferung, Stabilität und
-          Sicherheit der Website erforderlich.
-        </p>
-        <p>
-          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren und
-          zuverlässigen Betrieb). Vercel nennt die USA als primäre Verarbeitungsregion und ist derzeit
-          als aktiver Teilnehmer am EU-U.S. Data Privacy Framework (DPF) gelistet. Für weitere
-          Übermittlungen setzt Vercel, soweit erforderlich, geeignete Garantien wie
-          EU-Standardvertragsklauseln ein. Einzelheiten stehen in der{" "}
+          Die Website wird von Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, USA)
+          bereitgestellt. Bei jedem Aufruf verarbeitet Vercel technisch notwendige Daten wie
+          IP-Adresse, Zeitpunkt, aufgerufene Seite und Browserinformationen, um die Website
+          auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nur so lange
+          gespeichert, wie es dafür erforderlich ist. Vercel verarbeitet Daten in den USA und ist
+          nach dem EU-U.S. Data Privacy Framework zertifiziert.{" "}
           <a href="https://vercel.com/legal/privacy-notice" {...externalLinkProps}>
-            Datenschutzerklärung von Vercel
+            Datenschutzhinweise von Vercel
           </a>
-          , im{" "}
-          <a href="https://www.dataprivacyframework.gov/participant/6847" {...externalLinkProps}>
-            DPF-Eintrag von Vercel
-          </a>
-          {" "}und im{" "}
-          <a href="https://vercel.com/legal/dpa" {...externalLinkProps}>
-            Datenschutz-Zusatz von Vercel (DPA)
-          </a>
-          . Vercel handelt je nach Datenkategorie als Auftragsverarbeiter oder für selbst erzeugte
-          Nutzungsdaten als eigenständig Verantwortlicher. Der veröffentlichte DPA nennt Pro- und
-          Enterprise-Konten als Geltungsbereich.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2>3. Kontaktformular (Formspree)</h2>
+        <h2>3. Kontaktaufnahme</h2>
         <p>
-          Wenn Sie das Kontaktformular absenden, werden die von Ihnen eingegebenen Angaben – Name,
-          E-Mail-Adresse und Nachricht – über eine verschlüsselte Verbindung an Formspree, Inc., USA,
-          übermittelt. Formspree nimmt die Einsendung entgegen, speichert sie zur Bereitstellung des
-          Dienstes und leitet sie an das im Formspree-Konto konfigurierte E-Mail-Postfach weiter.
-          Formspree gibt an, seine Dienste in den USA auf Amazon Web Services zu betreiben.
+          Wenn Sie mir über das Kontaktformular oder per E-Mail schreiben, verarbeite ich Ihren
+          Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihre Anfrage zu beantworten (Art. 6
+          Abs. 1 lit. b DSGVO bei Anfragen zu einem möglichen Auftrag, sonst lit. f). Ich lösche die
+          Daten, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten
+          bestehen.
         </p>
         <p>
-          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf die Anbahnung eines
-          Vertrags gerichtet ist, andernfalls Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an
-          der Beantwortung von Anfragen). Die Speicherdauer bei Formspree richtet sich nach dem
-          verwendeten Konto, den dortigen Einstellungen und den gesetzlichen Pflichten des
-          Anbieters. E-Mail-Kopien können zusätzlich im Empfängerpostfach gespeichert bleiben.
-        </p>
-        <p>
-          Für Übermittlungen aus dem EWR in die USA nennt Formspree EU-Standardvertragsklauseln
-          (SCCs) als Schutzmechanismus, wenn Formspree als Auftragsverarbeiter handelt. Formspree ist
-          derzeit nicht als aktiver DPF-Teilnehmer gelistet. Weitere Informationen finden Sie in der{" "}
+          Das Formular wird über Formspree, Inc. (USA) versendet, das die Nachricht an mein Postfach
+          weiterleitet. Für die Übermittlung in die USA nutzt Formspree
+          EU-Standardvertragsklauseln. Mein Postfach wird bei Google (Gmail) geführt; Google
+          verarbeitet die Nachricht daher ebenfalls.{" "}
           <a href="https://formspree.io/legal/privacy-policy" {...externalLinkProps}>
             Datenschutzerklärung von Formspree
           </a>
-          , auf der Seite{" "}
-          <a href="https://formspree.io/security" {...externalLinkProps}>
-            Sicherheit und Datenschutz von Formspree
-          </a>
-          {" "}und im{" "}
-          <a href="https://www.dataprivacyframework.gov/participant/7240" {...externalLinkProps}>
-            DPF-Eintrag von Formspree
-          </a>
-          .
-        </p>
-        <p>
-          Wenn die im Formspree-Konto konfigurierte Empfängeradresse bei Gmail gehostet ist,
-          verarbeitet Google ebenfalls die weitergeleitete Nachricht zur E-Mail-Zustellung und
-          Speicherung. Informationen zu den Schutzmechanismen bei internationalen Übermittlungen
-          finden Sie in der{" "}
+          {" · "}
           <a href="https://policies.google.com/privacy?hl=de" {...externalLinkProps}>
             Datenschutzerklärung von Google
           </a>
-          {" "}und den{" "}
-          <a href="https://policies.google.com/privacy/frameworks?hl=de" {...externalLinkProps}>
-            Informationen zu internationalen Datentransfers
-          </a>
-          .
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2>4. Kontakt per E-Mail</h2>
+        <h2>4. Speicherung im Browser</h2>
         <p>
-          Wenn Sie mich direkt per E-Mail kontaktieren, verarbeite ich Ihre Absenderadresse und den
-          Inhalt Ihrer Nachricht, um Ihr Anliegen zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1
-          lit. b DSGVO bei vertragsbezogenen Anfragen, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Ich
-          lösche die Korrespondenz, sobald sie für die Bearbeitung nicht mehr erforderlich ist,
-          sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+          Wenn Sie zwischen hellem und dunklem Design wechseln, wird Ihre Wahl unter dem Schlüssel{" "}
+          <code>theme</code> im <code>localStorage</code> Ihres Browsers gespeichert (§ 25 Abs. 2
+          Nr. 2 TDDDG). Der Wert verlässt Ihr Gerät nicht. Diese Website setzt keine Cookies und
+          verwendet kein Tracking.
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2>5. Theme-Einstellung im lokalen Speicher</h2>
+        <h2>5. Ihre Rechte</h2>
         <p>
-          Die Auswahl des hellen oder dunklen Designs wird unter dem Schlüssel <code>theme</code> im
-          lokalen Speicher (<code>localStorage</code>) Ihres Browsers abgelegt, damit die Website Ihre
-          Anzeigepräferenz beibehalten kann. Der Wert wird nicht an meinen Server übertragen. Sie
-          können ihn über die Website-Daten Ihres Browsers löschen.
-        </p>
-        <p>Diese Website verwendet kein eigenes Analyse- oder Marketing-Tracking.</p>
-      </section>
-
-      <section className="space-y-3">
-        <h2>6. Schriftarten</h2>
-        <p>
-          Die verwendeten Schriftarten werden beim Erstellen der Website eingebunden und von dieser
-          Website ausgeliefert. Beim Besuch wird dafür keine Verbindung zu Google Fonts hergestellt.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2>7. Externe Links</h2>
-        <p>
-          Diese Website enthält Links zu GitHub, LinkedIn und externen Zertifikats- bzw.
-          Projektseiten. Erst wenn Sie einen solchen Link anklicken, wird Ihr Browser mit dem
-          jeweiligen Anbieter verbunden. Für dessen Datenverarbeitung gilt die Datenschutzerklärung
-          des jeweiligen Anbieters.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2>8. Ihre Rechte</h2>
-        <p>
-          Sie haben im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15
-          DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung
-          (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen eine Verarbeitung nach
-          Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Soweit eine Verarbeitung auf Ihrer Einwilligung
-          beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen.
-        </p>
-        <p>
-          Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere
-          bei der für Nordrhein-Westfalen zuständigen{" "}
+          Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+          Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1
+          lit. f DSGVO (Art. 15–21 DSGVO). Wenden Sie sich dafür an die oben genannte E-Mail-Adresse.
+          Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel bei
+          der{" "}
           <a href="https://www.ldi.nrw.de/beschwerde" {...externalLinkProps}>
             Landesbeauftragten für Datenschutz und Informationsfreiheit NRW
           </a>

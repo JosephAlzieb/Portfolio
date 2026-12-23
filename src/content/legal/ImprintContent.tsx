@@ -7,13 +7,6 @@ export type ImprintLabels = {
   contactHeading: string;
   emailLabel: string;
   phoneLabel: string;
-  vatHeading: string;
-  vatNotice: string;
-  responsibleHeading: string;
-  disputeHeading: string;
-  disputeNotice: string;
-  liabilityHeading: string;
-  liabilityNotice: string;
 };
 
 export default function ImprintContent({
@@ -29,10 +22,9 @@ export default function ImprintContent({
     <>
       <section className="space-y-3">
         <h2>{labels.addressHeading}</h2>
-        <p>
-          <strong className="text-foreground">{labels.businessName}</strong>
-        </p>
         <address className="not-italic">
+          <strong className="text-foreground">{labels.businessName}</strong>
+          <br />
           {imprint.street}
           <br />
           {imprint.postalCode} {imprint.city}
@@ -51,34 +43,6 @@ export default function ImprintContent({
             {labels.phoneLabel}: <a href={`tel:${phoneHref}`}>{imprint.phone}</a>
           </p>
         )}
-      </section>
-
-      <section className="space-y-3">
-        <h2>{labels.vatHeading}</h2>
-        <p>{labels.vatNotice}</p>
-      </section>
-
-      <section className="space-y-3">
-        <h2>{labels.responsibleHeading}</h2>
-        <p>
-          {labels.businessName}
-          <br />
-          {imprint.street}
-          <br />
-          {imprint.postalCode} {imprint.city}
-          <br />
-          {labels.country}
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2>{labels.disputeHeading}</h2>
-        <p>{labels.disputeNotice}</p>
-      </section>
-
-      <section className="space-y-3">
-        <h2>{labels.liabilityHeading}</h2>
-        <p>{labels.liabilityNotice}</p>
       </section>
     </>
   );

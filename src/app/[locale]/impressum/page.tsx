@@ -52,13 +52,6 @@ export default async function ImprintPage({ params }: LegalPageProps) {
           contactHeading: t("contactHeading"),
           emailLabel: t("emailLabel"),
           phoneLabel: t("phoneLabel"),
-          vatHeading: t("vatHeading"),
-          vatNotice: t("vatNotice"),
-          responsibleHeading: t("responsibleHeading"),
-          disputeHeading: t("disputeHeading"),
-          disputeNotice: t("disputeNotice"),
-          liabilityHeading: t("liabilityHeading"),
-          liabilityNotice: t("liabilityNotice"),
         }}
       />
     </LegalPageLayout>

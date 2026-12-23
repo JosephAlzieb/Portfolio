@@ -39,23 +39,25 @@ const imprintLabels = {
   contactHeading: "Kontakt",
   emailLabel: "E-Mail",
   phoneLabel: "Telefon",
-  vatHeading: "Umsatzsteuer",
-  vatNotice: "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
-  responsibleHeading: "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
-  disputeHeading: "Verbraucherstreitbeilegung",
-  disputeNotice: "Ich bin nicht bereit, an Streitbeilegungsverfahren teilzunehmen.",
-  liabilityHeading: "Haftung für Links",
-  liabilityNotice: "Für externe Inhalte sind deren Betreiber verantwortlich.",
 };
 
 describe("imprint content", () => {
-  it("renders the address and email supplied by the environment", () => {
+  it("renders the name, address and email required by § 5 DDG", () => {
     const html = renderToStaticMarkup(createElement(ImprintContent, { imprint, labels: imprintLabels }));
 
+    expect(html).toContain("Joseph Alzieb – Software Solutions");
     expect(html).toContain("Example Street 1");
     expect(html).toContain("40210 Düsseldorf");
     expect(html).toContain('href="mailto:joseph@example.invalid"');
-    expect(html).not.toContain("Einzelunternehmer");
+  });
+
+  it("contains only the § 5 DDG sections, no optional legal boilerplate", () => {
+    const html = renderToStaticMarkup(createElement(ImprintContent, { imprint, labels: imprintLabels }));
+
+    expect(html.match(/<h2>/g)).toHaveLength(2);
+    for (const removed of ["Einzelunternehmer", "§ 19 UStG", "MStV", "Streitbeilegung", "Haftung"]) {
+      expect(html).not.toContain(removed);
+    }
   });
 
   it("omits an optional phone number when it is not configured", () => {
@@ -78,27 +80,45 @@ describe("imprint content", () => {
 });
 
 describe("privacy policy content", () => {
-  it("documents the German processing providers and EU SCC transfer basis", () => {
+  it("covers the Art. 13 GDPR essentials in German", () => {
     const html = renderToStaticMarkup(createElement(PrivacyDe, { imprint }));
 
+    expect(html).toContain("Example Street 1");
+    expect(html).toContain('href="mailto:joseph@example.invalid"');
     expect(html).toContain("Vercel Inc.");
+    expect(html).toContain("Data Privacy Framework");
     expect(html).toContain("Formspree, Inc.");
     expect(html).toContain("Standardvertragsklauseln");
-    expect(html).toContain("Vercel handelt je nach Datenkategorie als Auftragsverarbeiter");
-    expect(html).toContain("Wenn die im Formspree-Konto konfigurierte Empfängeradresse bei Gmail gehostet ist");
-    expect(html).toContain("Example Street 1");
+    expect(html).toContain("Gmail");
     expect(html).toContain("localStorage");
+    expect(html).toContain("Art. 6 Abs. 1 lit. f DSGVO");
+    expect(html).toContain("ldi.nrw.de");
   });
 
-  it("documents the English processing providers and EU SCC transfer basis", () => {
+  it("covers the Art. 13 GDPR essentials in English", () => {
     const html = renderToStaticMarkup(createElement(PrivacyEn, { imprint }));
 
+    expect(html).toContain("Example Street 1");
+    expect(html).toContain('href="mailto:joseph@example.invalid"');
     expect(html).toContain("Vercel Inc.");
+    expect(html).toContain("Data Privacy Framework");
     expect(html).toContain("Formspree, Inc.");
     expect(html).toContain("Standard Contractual Clauses");
-    expect(html).toContain("Vercel may act as a data processor");
-    expect(html).toContain("If the recipient address configured in Formspree is hosted by Gmail");
-    expect(html).toContain("Example Street 1");
+    expect(html).toContain("Gmail");
     expect(html).toContain("localStorage");
+    expect(html).toContain("Article 6(1)(f) GDPR");
+    expect(html).toContain("ldi.nrw.de");
+  });
+
+  it.each([
+    ["de", PrivacyDe],
+    ["en", PrivacyEn],
+  ] as const)("keeps the %s policy to five sections without visitor-irrelevant details", (_, Policy) => {
+    const html = renderToStaticMarkup(createElement(Policy, { imprint }));
+
+    expect(html.match(/<h2>/g)).toHaveLength(5);
+    for (const removed of ["Google Fonts", "GitHub", "vercel.com/legal/dpa", "participant/"]) {
+      expect(html).not.toContain(removed);
+    }
   });
 });

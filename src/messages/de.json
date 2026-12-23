@@ -156,14 +156,7 @@
       "country": "Deutschland",
       "contactHeading": "Kontakt",
       "emailLabel": "E-Mail",
-      "phoneLabel": "Telefon",
-      "vatHeading": "Umsatzsteuer",
-      "vatNotice": "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
-      "responsibleHeading": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
-      "disputeHeading": "Verbraucherstreitbeilegung",
-      "disputeNotice": "Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
-      "liabilityHeading": "Haftung für Links",
-      "liabilityNotice": "Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entferne ich entsprechende Links."
+      "phoneLabel": "Telefon"
     },
     "privacy": {
       "title": "Datenschutzerklärung"
