@@ -60,7 +60,7 @@ export default function WorkProcess() {
 
   return (
     <section id="work-process" className="py-28 px-4 bg-surface relative overflow-hidden">
-      {/* Background — subtle diagonal lines */}
+      {/* Background - subtle diagonal lines */}
       <div
         className="absolute inset-0 opacity-[0.012] pointer-events-none"
         style={{
@@ -74,7 +74,7 @@ export default function WorkProcess() {
         <AnimatedSection delay={0.15}>
           <p className="text-center -mt-6 mb-20 text-lg sm:text-xl font-medium tracking-wide">
             <span className="text-muted">{t("subtitlePre")}</span>
-            <span className="mx-1.5 text-foreground">—</span>
+            <span className="mx-1.5 text-foreground">-</span>
             <span className="gradient-text font-semibold">{t("subtitleHighlight")}</span>
           </p>
         </AnimatedSection>

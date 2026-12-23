@@ -12,7 +12,7 @@
     "greeting": "Hi, ich bin",
     "roles": "Fullstack Software Engineer",
     "freelance_badge": "Verfügbar für Freelance-Projekte",
-    "subtitle": "Ich entwickle robuste, skalierbare Softwarelösungen — von Backend-APIs über schöne Frontends und mobile Apps bis hin zu KI-gestützten Integrationen.",
+    "subtitle": "Ich entwickle robuste, skalierbare Softwarelösungen - von Backend-APIs über schöne Frontends und mobile Apps bis hin zu KI-gestützten Integrationen.",
     "cta_contact": "Kontakt aufnehmen"
   },
   "about": {
@@ -73,7 +73,7 @@
     },
     "develop": {
       "title": "Entwickeln & Verfeinern",
-      "description": "Sauberer Code, moderne Technologien, iteratives Feedback — bis es stimmt."
+      "description": "Sauberer Code, moderne Technologien, iteratives Feedback - bis es stimmt."
     },
     "deliver": {
       "title": "Liefern & Betreuen",
@@ -91,19 +91,19 @@
       "description": "Eine Kryptowährungs-Watchlist-App zur Echtzeit-Verfolgung aktueller Preise verschiedener Kryptowährungen."
     },
     "freeze_tag": {
-      "description": "Eine algorithmische Untersuchung des Freeze-Tag-Problems — Approximationsalgorithmen und Heuristiken zum optimalen Aufwecken eingefrorener Roboter."
+      "description": "Eine algorithmische Untersuchung des Freeze-Tag-Problems - Approximationsalgorithmen und Heuristiken zum optimalen Aufwecken eingefrorener Roboter."
     },
     "facebook_ui": {
       "description": "Eine detailgetreue Nachbildung der Facebook-Benutzeroberfläche, erstellt mit Flutter."
     },
     "meal_app": {
-      "description": "Eine Restaurant-App, die Gerichte mit ihren Rezepten präsentiert — eine Idee, wie Restaurants ihr Menü digital darstellen können."
+      "description": "Eine Restaurant-App, die Gerichte mit ihren Rezepten präsentiert - eine Idee, wie Restaurants ihr Menü digital darstellen können."
     },
     "checkin": {
       "description": "Eine Webanwendung, die Studierenden ermöglicht, ihre geplanten Fehlzeiten während eines Praktikums mit Anwesenheitspflicht einzutragen."
     },
     "portfolio": {
-      "description": "Diese Portfolio-Webseite — erstellt mit Next.js, TypeScript, Tailwind CSS und Framer Motion."
+      "description": "Diese Portfolio-Webseite - erstellt mit Next.js, TypeScript, Tailwind CSS und Framer Motion."
     }
   },
   "certifications": {

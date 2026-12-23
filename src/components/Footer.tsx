@@ -5,7 +5,7 @@ import SocialLinks from "./SocialLinks";
 
 /**
  * Footer with gradient top border, social links, and copyright.
- * Server component — no client JS needed.
+ * Server component - no client JS needed.
  */
 export default async function Footer() {
   const t = await getTranslations("footer");

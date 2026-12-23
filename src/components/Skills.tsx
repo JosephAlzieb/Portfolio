@@ -90,7 +90,7 @@ const categoryColors: Record<string, { accent: string; glow: string; ring: strin
 
 const categories = ["ai", "frontend", "backend", "database", "testing", "cloud"] as const;
 
-/** Individual skill chip — hexagonal-inspired with glow on hover */
+/** Individual skill chip - hexagonal-inspired with glow on hover */
 function SkillChip({ skill, index }: { skill: Skill; index: number }) {
   return (
     <motion.div
@@ -181,7 +181,7 @@ function CategoryCard({
 }
 
 /**
- * Skills / Tech Stack section — Constellation node-map aesthetic
+ * Skills / Tech Stack section - Constellation node-map aesthetic
  * Desktop: 3x2 grid | Mobile: swipeable carousel
  */
 export default function Skills() {

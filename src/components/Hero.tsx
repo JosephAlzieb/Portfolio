@@ -9,7 +9,7 @@ import { FiMail } from "react-icons/fi";
 import SocialLinks from "./SocialLinks";
 
 /**
- * Hero section — asymmetric layout on desktop, centered on mobile.
+ * Hero section - asymmetric layout on desktop, centered on mobile.
  * Oversized heading, animated avatar with glow ring, dot-grid background.
  */
 export default function Hero() {
@@ -40,7 +40,7 @@ export default function Hero() {
 
   return (
     <section ref={sectionRef} className="relative min-h-[100svh] flex items-center px-4 pt-20 pb-10 overflow-hidden">
-      {/* Background gradient orbs — reduced blur on mobile */}
+      {/* Background gradient orbs - reduced blur on mobile */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           animate={orbAnimation1}
@@ -97,7 +97,7 @@ export default function Hero() {
               {t("greeting")}
             </motion.p>
 
-            {/* Name — oversized */}
+            {/* Name - oversized */}
             <motion.h1
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -163,7 +163,7 @@ export default function Hero() {
             transition={{ duration: 0.6, type: "spring", delay: 0.1 }}
             className="relative order-1 shrink-0"
           >
-            {/* Outer glow ring — pauses when out of view */}
+            {/* Outer glow ring - pauses when out of view */}
             <motion.div
               animate={isInView ? { rotate: 360 } : { rotate: 0 }}
               transition={{ duration: 30, repeat: Infinity, ease: "linear" }}

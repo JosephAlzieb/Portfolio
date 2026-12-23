@@ -1,4 +1,4 @@
-# Joseph Alzieb — Portfolio Website
+# Joseph Alzieb - Portfolio Website
 
 A modern, responsive portfolio website built with **Next.js 16**, **Tailwind CSS v4**, **Framer Motion**, and **next-intl** for internationalization.
 
@@ -61,8 +61,8 @@ Legal address details are supplied through environment variables, not this sourc
 
 Translation files are located in `src/messages/`:
 
-- `en.json` — English translations
-- `de.json` — German translations
+- `en.json` - English translations
+- `de.json` - German translations
 
 Add or modify translations for all UI text here.
 

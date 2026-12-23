@@ -25,7 +25,7 @@ const sora = Sora({
 export const metadata: Metadata = {
   title: "Joseph Alzieb | Fullstack Software Engineer",
   description:
-    "Portfolio of Joseph Alzieb — Fullstack Software Engineer based in Düsseldorf, Germany. Specializing in Java, Spring Boot, Flutter, and modern web technologies.",
+    "Portfolio of Joseph Alzieb - Fullstack Software Engineer based in Düsseldorf, Germany. Specializing in Java, Spring Boot, Flutter, and modern web technologies.",
   keywords: [
     "Joseph Alzieb",
     "Software Engineer",

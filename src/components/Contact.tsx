@@ -28,7 +28,7 @@ const inputErr =
   "border-red-500/60 focus:border-red-500 focus:ring-2 focus:ring-red-500/20";
 
 /**
- * Contact section — Terminal/command-line inspired aesthetic.
+ * Contact section - Terminal/command-line inspired aesthetic.
  * Monospace font accents, prompt-style labels, blinking cursor details.
  */
 export default function Contact() {

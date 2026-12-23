@@ -120,7 +120,7 @@ function CertGroupContent({
 }
 
 /**
- * Certifications section — Trophy-shelf aesthetic with issuer branding,
+ * Certifications section - Trophy-shelf aesthetic with issuer branding,
  * metallic gradient accents, and numbered badge entries.
  * Desktop: grouped by issuer in columns | Mobile: swipeable carousel
  */

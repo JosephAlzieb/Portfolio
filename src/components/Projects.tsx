@@ -20,7 +20,7 @@ const cardAccents = [
   "from-accent to-primary",
 ];
 
-/** A single project card — case-study style with diagonal accent bar */
+/** A single project card - case-study style with diagonal accent bar */
 function ProjectCard({
   project,
   index,
@@ -76,7 +76,7 @@ function ProjectCard({
             {t(project.descriptionKey.replace("projects.", ""))}
           </p>
 
-          {/* Tech tags — pill style */}
+          {/* Tech tags - pill style */}
           <div className="flex flex-wrap gap-1.5 mb-5">
             {project.techStack.map((tech) => (
               <span
@@ -88,7 +88,7 @@ function ProjectCard({
             ))}
           </div>
 
-          {/* Links — separated by a subtle divider */}
+          {/* Links - separated by a subtle divider */}
           <div className="flex gap-4 pt-3 border-t border-card-border/30">
             <a
               href={project.githubUrl}
@@ -118,7 +118,7 @@ function ProjectCard({
 }
 
 /**
- * Projects section — Magazine case-study layout with diagonal accent headers,
+ * Projects section - Magazine case-study layout with diagonal accent headers,
  * project numbering, and distinctive card designs.
  */
 export default function Projects() {
