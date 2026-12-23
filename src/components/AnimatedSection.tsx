@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
+import { getRevealMargin } from "@/lib/viewport";
 
 /**
  * Reusable wrapper that animates children into view
@@ -23,15 +24,29 @@ const variants: Variants = {
   }),
 };
 
+function subscribeToViewport(callback: () => void) {
+  window.addEventListener("resize", callback);
+  return () => window.removeEventListener("resize", callback);
+}
+
+function getViewportWidth() {
+  return window.innerWidth;
+}
+
+function getServerViewportWidth() {
+  return 768;
+}
+
 export default function AnimatedSection({ children, className, delay = 0 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const [margin, setMargin] = useState("-80px");
+  const viewportWidth = useSyncExternalStore(
+    subscribeToViewport,
+    getViewportWidth,
+    getServerViewportWidth,
+  );
+  const margin = getRevealMargin(viewportWidth);
 
-  useEffect(() => {
-    setMargin(window.innerWidth < 768 ? "-30px" : "-80px");
-  }, []);
-
-  const isInView = useInView(ref, { once: true, margin: margin as "-80px" });
+  const isInView = useInView(ref, { once: true, margin });
 
   return (
     <motion.div

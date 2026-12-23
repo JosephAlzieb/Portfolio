@@ -33,7 +33,6 @@ export default async function ImprintPage({ params }: LegalPageProps) {
         imprint={imprint}
         labels={{
           businessName: t("businessName"),
-          soleProprietor: t("soleProprietor"),
           addressHeading: t("addressHeading"),
           country: t("country"),
           contactHeading: t("contactHeading"),

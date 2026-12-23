@@ -2,7 +2,6 @@ import type { ImprintData } from "@/lib/env";
 
 export type ImprintLabels = {
   businessName: string;
-  soleProprietor: string;
   addressHeading: string;
   country: string;
   contactHeading: string;
@@ -32,8 +31,6 @@ export default function ImprintContent({
         <h2>{labels.addressHeading}</h2>
         <p>
           <strong className="text-foreground">{labels.businessName}</strong>
-          <br />
-          {labels.soleProprietor}
         </p>
         <address className="not-italic">
           {imprint.street}

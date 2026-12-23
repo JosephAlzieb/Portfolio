@@ -16,22 +16,17 @@ export default function Hero() {
   const t = useTranslations("hero");
   const role = personalInfo.title;
   const [text, setText] = useState("");
-  const [done, setDone] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { margin: "100px" });
 
   useEffect(() => {
-    if (done) return;
-    if (text.length < role.length) {
-      const timer = setTimeout(() => {
-        setText(role.slice(0, text.length + 1));
-      }, 80);
-      return () => clearTimeout(timer);
-    } else {
-      setDone(true);
-    }
-  }, [text, done, role]);
+    if (text.length >= role.length) return;
+    const timer = setTimeout(() => {
+      setText(role.slice(0, text.length + 1));
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [text, role]);
 
   const orbAnimation1 = isInView
     ? { x: [0, 30, -20, 0], y: [0, -25, 15, 0] }

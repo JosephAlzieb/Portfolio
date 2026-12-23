@@ -15,7 +15,6 @@ const imprint: ImprintData = {
 
 const imprintLabels = {
   businessName: "Joseph Alzieb – Software Solutions",
-  soleProprietor: "Einzelunternehmer",
   addressHeading: "Angaben gemäß § 5 DDG",
   country: "Deutschland",
   contactHeading: "Kontakt",
@@ -37,6 +36,7 @@ describe("imprint content", () => {
     expect(html).toContain("Example Street 1");
     expect(html).toContain("40210 Düsseldorf");
     expect(html).toContain('href="mailto:joseph@example.invalid"');
+    expect(html).not.toContain("Einzelunternehmer");
   });
 
   it("omits an optional phone number when it is not configured", () => {

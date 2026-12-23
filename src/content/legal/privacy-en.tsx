@@ -66,8 +66,8 @@ export default function PrivacyEn({ imprint }: { imprint: ImprintData }) {
         <p>
           The legal basis is Article 6(1)(b) GDPR where your inquiry relates to a potential contract,
           and otherwise Article 6(1)(f) GDPR (our legitimate interest in responding to inquiries).
-          Formspree's retention depends on the account, its settings, and applicable legal
-          obligations. Copies may also remain in the recipient's email mailbox.
+          Formspree’s retention depends on the account, its settings, and applicable legal
+          obligations. Copies may also remain in the recipient’s email mailbox.
         </p>
         <p>
           Formspree states that it relies on EU Standard Contractual Clauses (SCCs) for transfers
@@ -117,8 +117,8 @@ export default function PrivacyEn({ imprint }: { imprint: ImprintData }) {
         <h2>5. Theme preference in local storage</h2>
         <p>
           The light or dark theme selection is stored under the <code>theme</code> key in your
-          browser's local storage (<code>localStorage</code>) so the website can remember your
-          display preference. This value is not sent to my server. You can delete it in your browser's
+          browser’s local storage (<code>localStorage</code>) so the website can remember your
+          display preference. This value is not sent to my server. You can delete it in your browser’s
           site-data settings.
         </p>
         <p>This website does not use its own analytics or marketing tracking.</p>
@@ -128,7 +128,7 @@ export default function PrivacyEn({ imprint }: { imprint: ImprintData }) {
         <h2>6. Fonts</h2>
         <p>
           The fonts are included when the website is built and are served from this website. A
-          visitor's browser does not connect to Google Fonts to load them.
+          visitor’s browser does not connect to Google Fonts to load them.
         </p>
       </section>
 
