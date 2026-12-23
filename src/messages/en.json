@@ -141,6 +141,26 @@
     "built_with": ""
   },
   "legal": {
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "imprint": {
+      "title": "Legal Notice",
+      "businessName": "Joseph Alzieb – Software Solutions",
+      "soleProprietor": "Sole proprietor",
+      "addressHeading": "Information pursuant to Section 5 DDG",
+      "country": "Germany",
+      "contactHeading": "Contact",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "vatHeading": "Value-added tax",
+      "vatNotice": "No VAT is charged under § 19 UStG (German VAT Act).",
+      "responsibleHeading": "Responsible for content pursuant to Section 18(2) MStV",
+      "disputeHeading": "Consumer dispute resolution",
+      "disputeNotice": "I am neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
+      "liabilityHeading": "Liability for external links",
+      "liabilityNotice": "This website links to external third-party websites whose content I cannot control. The respective provider or operator is responsible for linked content. I will remove links if I become aware of legal violations."
+    },
+    "privacy": {
+      "title": "Privacy Policy"
+    }
   }
 }
